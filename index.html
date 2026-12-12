@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#071b26">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="H1 Coach">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="styles.css?v=17">
+  <style>
+    .local-file-warning{background:#fff0eb;border:2px solid #ff7448;border-radius:16px;padding:18px;margin-bottom:16px;color:#74270f}.local-file-warning strong{font-size:18px}.local-file-warning p{margin:8px 0 0}
+    .structured-notes{display:grid;gap:16px}.structured-notes label{display:grid;gap:7px;font-weight:800}.structured-notes textarea,.structured-notes select{width:100%;resize:vertical;border:1px solid #dbe2df;border-radius:12px;padding:14px;line-height:1.45;background:#fff}.structured-notes textarea{min-height:92px}#undo-event:disabled{opacity:.45}
+    .recommendation{display:grid!important;grid-template-columns:42px 1fr;gap:12px;align-items:start}.recommendation-icon{width:36px;height:36px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#0e5e68}.recommendation-focus .recommendation-icon{color:#a73518}.recommendation-improve .recommendation-icon{color:#a86a12}.recommendation-keep .recommendation-icon{color:#327740}.recommendation h3{font-size:20px}.brief-section{margin:12px 0}.brief-section ul{padding-left:20px;margin-bottom:0}.brief-section li{margin:8px 0}
+  </style>
+  <title>H1 Indoor Coach</title>
+</head>
+<body>
+  <header class="topbar">
+    <div><p class="eyebrow">SEASON 2026/27</p><h1>H1 Indoor Coach</h1></div>
+    <span id="save-status" class="save-status">Ready</span>
+  </header>
+
+  <main>
+    <div id="local-file-warning" class="local-file-warning" hidden>
+      <strong>This copy cannot run as a local file.</strong>
+      <p>Double-click <b>Start H1 Coach.command</b> in this folder, then use the page that opens at <b>http://localhost:8080</b>.</p>
+    </div>
+    <section id="view-home" class="view active">
+      <div class="hero card">
+        <p class="eyebrow">MATCHDAY CONTROL</p>
+        <h2>Sharper decisions at speed.</h2>
+        <p>Track only what matters. Turn first-half evidence into a focused team talk.</p>
+        <button id="start-match" class="primary wide">Start new match</button>
+      </div>
+      <div id="resume-card" class="card hidden">
+        <p class="eyebrow">IN PROGRESS</p><h3 id="resume-title"></h3>
+        <button id="resume-match" class="secondary wide">Resume match</button>
+      </div>
+      <div class="grid-two">
+        <button class="menu-card" data-nav="history"><span>↗</span><strong>Match history</strong><small>Review & export</small></button>
+        <button class="menu-card" data-nav="knowledge"><span>◇</span><strong>Knowledge base</strong><small>Rules & sources</small></button>
+      </div>
+    </section>
+
+    <section id="view-setup" class="view">
+      <div class="section-head"><button class="back" data-nav="home">←</button><div><p class="eyebrow">NEW MATCH</p><h2>Match details</h2></div></div>
+      <form id="match-form" class="card form-stack">
+        <label>Opponent<input id="opponent" required autocomplete="off" placeholder="Club or team name"></label>
+        <div class="grid-two fields"><label>Date<input id="match-date" type="date" required></label><label>Venue<input id="venue" placeholder="Home / venue"></label></div>
+        <label>Competition<input id="competition" placeholder="League, cup or friendly"></label>
+        <button class="primary" type="submit">Open live tracker</button>
+      </form>
+    </section>
+
+    <section id="view-live" class="view">
+      <div class="scoreboard">
+        <div><p class="team-label">H1</p><strong id="home-score">0</strong></div>
+        <div class="match-meta"><span id="live-opponent">Opponent</span><small id="live-date"></small></div>
+        <div><p class="team-label">THEM</p><strong id="away-score">0</strong></div>
+      </div>
+      <div class="quarter-tabs" role="tablist">
+        <button data-period="Q1" class="active">Q1</button><button data-period="Q2">Q2</button><button data-period="Q3">Q3</button><button data-period="Q4">Q4</button><button data-period="H1">H1</button><button data-period="H2">H2</button><button data-period="M">M</button>
+      </div>
+      <section class="coach-dashboard-card">
+        <div class="dashboard-card-head"><div><p class="eyebrow">COACHING DASHBOARD · Q1 + Q2</p><h2>What to address at half-time</h2></div><span id="live-insight-count" class="insight-count">0</span></div>
+        <div id="live-kpi-strip" class="live-kpi-strip"></div>
+        <div id="live-insight-preview" class="live-insight-preview"></div>
+        <button id="show-halftime" class="primary wide">Open full half-time dashboard →</button>
+      </section>
+      <div class="live-actions"><button id="open-notes" class="secondary">Coach notes</button><button id="open-match-brief" class="secondary">Full match brief</button><button class="secondary" data-nav="history">Match history</button></div>
+      <div class="tracker-heading"><div><p class="eyebrow">LIVE INPUT</p><h2>Quarter statistics</h2></div><span id="tracker-quarter-label">Q1</span></div>
+      <button id="undo-event" class="secondary wide" disabled>↶ Undo last registration</button>
+      <div id="counter-list" class="counter-list"></div>
+      <div class="live-footer"><button id="save-finish" class="primary">Finish & save match</button><button id="reset-match" class="danger">Reset match</button></div>
+    </section>
+
+    <section id="view-halftime" class="view">
+      <div class="section-head"><button class="back" data-nav="live">←</button><div><p class="eyebrow">Q1 + Q2</p><h2>Half-time brief</h2></div></div>
+      <p class="caution">This dashboard combines match data with coaching principles. Provisional thresholds are prompts, not official benchmarks.</p>
+      <div id="halftime-summary" class="summary-strip"></div>
+      <div id="halftime-efficiency" class="efficiency-grid"></div>
+      <section class="dashboard-section"><div class="dashboard-title"><div><p class="eyebrow">TEAM TALK</p><h3>Recommended adjustments</h3></div><span>Q1 + Q2</span></div>
+      <div id="recommendations" class="recommendations"></div>
+      </section>
+      <section class="card brief-section coach-comment-summary"><p class="eyebrow">YOUR COACH COMMENTS · Q1 + Q2</p><div id="halftime-comments"></div></section>
+      <button id="copy-stats" class="secondary wide">Copy match statistics</button>
+      <button id="generate-halftime" class="primary wide">Generate half-time message</button>
+      <label class="card note-card"><span>Half-time team message</span><textarea id="halftime-note" rows="12" placeholder="A concise coach message based on the dashboard and your observations…"></textarea></label>
+    </section>
+
+    <section id="view-matchbrief" class="view">
+      <div class="section-head"><button class="back" data-nav="live">←</button><div><p class="eyebrow">Q1–Q4 · TEAM TALK</p><h2>Full match brief</h2></div></div>
+      <div id="matchbrief-dashboard" class="summary-strip"></div>
+      <div id="matchbrief-kpis" class="efficiency-grid"></div>
+      <section class="card brief-section"><p class="eyebrow">GOOD POINTS</p><div id="brief-good"></div></section>
+      <section class="card brief-section"><p class="eyebrow">POINTS TO IMPROVE</p><div id="brief-improve"></div></section>
+      <section class="card brief-section"><p class="eyebrow">COACH NOTES · Q1–Q4</p><div id="brief-comments"></div></section>
+      <button id="generate-match-talk" class="primary wide">Generate team talk</button>
+      <label class="card note-card"><span>Team talk</span><textarea id="match-talk" rows="18"></textarea></label>
+      <button id="copy-match-talk" class="secondary wide">Copy full team talk</button>
+    </section>
+
+    <section id="view-notes" class="view">
+      <div class="section-head"><button class="back" data-nav="live">←</button><div><p class="eyebrow">COACH NOTES</p><h2 id="notes-heading">Quarter notes</h2></div></div>
+      <div class="quarter-tabs note-tabs"><button data-note-quarter="1">Q1</button><button data-note-quarter="2">Q2</button><button data-note-quarter="3">Q3</button><button data-note-quarter="4">Q4</button></div>
+      <div class="card structured-notes">
+        <label><span>Observed opponent press</span><select id="note-press"><option value="unknown">Not observed yet</option><option value="high">High press</option><option value="compact">Compact block</option><option value="man">Man-to-man + free player</option><option value="player-down">Player down</option><option value="mixed">Mixed / changing</option></select></label>
+        <label><span>Our team</span><textarea id="note-our-team" rows="4" placeholder="What is working well or needs improvement?"></textarea></label>
+        <label><span>Opponent</span><textarea id="note-opponent" rows="4" placeholder="Weaknesses, press, build-up, recurring patterns…"></textarea></label>
+        <label><span>Tactical adjustments</span><textarea id="note-adjustments" rows="4" placeholder="What should we change next quarter?"></textarea></label>
+        <button id="copy-notes" class="secondary wide">Copy all notes</button>
+      </div>
+    </section>
+
+    <section id="view-history" class="view">
+      <div class="section-head"><button class="back" data-nav="home">←</button><div><p class="eyebrow">ARCHIVE</p><h2>Match history</h2></div></div>
+      <div class="toolbar"><button id="export-all" class="secondary">Export all CSV</button></div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+
+    <section id="view-knowledge" class="view">
+      <div class="section-head"><button class="back" data-nav="home">←</button><div><p class="eyebrow">TACTICAL ENGINE</p><h2>Knowledge base</h2></div></div>
+      <p class="caution"><strong>Sourced principles are protected.</strong> Local coach changes are validated before saving. Provisional thresholds remain coaching hypotheses—not validated benchmarks.</p>
+      <div class="toolbar"><button id="download-kb" class="secondary">Download JSON</button><label class="file-button">Import JSON<input id="import-kb" type="file" accept="application/json"></label></div>
+      <label class="card json-editor"><span>Editable tactical-rules.json</span><textarea id="kb-editor" spellcheck="false"></textarea><small id="kb-message"></small><button id="save-kb" class="primary">Validate & save locally</button><button id="restore-kb" class="ghost">Restore bundled version</button></label>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog"><form method="dialog"><h3 id="dialog-title">Are you sure?</h3><p id="dialog-text"></p><div class="dialog-actions"><button value="cancel" class="secondary">Cancel</button><button id="dialog-confirm" value="confirm" class="danger">Confirm</button></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script>if(location.protocol==='file:')document.getElementById('local-file-warning').hidden=false;</script>
+  <script type="module" src="app.js?v=17"></script>
+</body>
+</html>

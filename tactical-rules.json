@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "title": "H1 Indoor Tactical Knowledge Base",
+  "disclaimer": "Thresholds are provisional coaching hypotheses, not official or statistically validated hockey benchmarks.",
+  "sources": [
+    {"id":"H1","type":"project-handbook","title":"Coachinghandboek Zaalhockey Compleet","date":"2026-11-21","note":"Synthesises inspected project coaching files and labels additions as coaching proposals."},
+    {"id":"Tobi","type":"coaching-guide","title":"Hockey Indoor Coaching Guide — Tobias Walter","note":"Project source covering passing, movement, build-up, defending and overloads."},
+    {"id":"Gameplan","type":"team-principles","title":"H1 Indoor Gameplan","note":"Team principles discussed in the project: fast ball movement, forehand passing, smart board use, space and options, direct circle play."}
+  ],
+  "principles": [
+    {"id":"P1","text":"Keep a safe option, a forward option and cover behind the ball.","source":"H1","status":"sourced-principle"},
+    {"id":"P2","text":"When the first press line is beaten, look immediately for depth and circle occupation.","source":"H1","status":"sourced-principle"},
+    {"id":"P3","text":"Use the boards when they create a better position; do not choose a board pass automatically when a direct pass is open.","source":"H1","status":"sourced-principle"},
+    {"id":"P4","text":"High pressure requires connected distances; switch to a compact block if the centre is exposed or the first line is beaten.","source":"H1","status":"sourced-principle"},
+    {"id":"P5","text":"After loss of possession, the nearest player delays while the others protect the most dangerous space.","source":"H1","status":"sourced-principle"},
+    {"id":"P6","text":"In the circle, retain a ball option, a tip-in or combination option, and rebound coverage.","source":"H1","status":"sourced-principle"}
+  ],
+  "rules": [
+    {"id":"R1","priority":80,"category":"IMPROVE","metric":"circleToShotRate","operator":"lt","value":0.4,"minSample":5,"title":"Turn entries into shots","message":"Our circle access is not producing enough shots. Simplify the final action, attack goal earlier and keep a rebound option.","principleIds":["P2","P6"],"thresholdStatus":"provisional"},
+    {"id":"R2","priority":100,"category":"FOCUS","metric":"defensiveTurnovers","operator":"gte","value":5,"title":"Protect the build-up","message":"Too many losses on our own half. Re-open the safe option, improve receiving shape and avoid forcing the central lane.","principleIds":["P1","P5"],"thresholdStatus":"provisional"},
+    {"id":"R3","priority":75,"category":"IMPROVE","metric":"shotConversion","operator":"lt","value":0.25,"minSample":4,"title":"Improve shot selection","message":"We are creating shots without enough reward. Prioritise clear finishing lanes, tip-ins and rebounds over low-quality attempts.","principleIds":["P6"],"thresholdStatus":"provisional"},
+    {"id":"R4","priority":55,"category":"KEEP","metric":"highRecoveryDelta","operator":"gt","value":1,"title":"Keep the connected press","message":"We are winning more balls high than the opponent. Keep the pressing direction and connected support distances.","principleIds":["P4"],"thresholdStatus":"provisional"},
+    {"id":"R5","priority":90,"category":"FOCUS","metric":"highRecoveryDelta","operator":"lt","value":-1,"title":"Reconnect the press","message":"Their high recoveries exceed ours. Confirm the trigger and chosen side; if distances stretch, protect the centre in a compact block.","principleIds":["P4"],"thresholdStatus":"provisional"},
+    {"id":"R6","priority":60,"category":"EXPLOIT","metric":"circleEntryDelta","operator":"gt","value":3,"title":"Exploit repeat circle access","message":"We are entering the circle more often. Repeat the route that creates access and improve the last pass, finish and rebound occupation.","principleIds":["P2","P6"],"thresholdStatus":"provisional"},
+    {"id":"R7","priority":85,"category":"FOCUS","metric":"penaltyCornerAgainst","operator":"gte","value":4,"title":"Reduce circle pressure","message":"We are conceding repeated penalty corners. Protect the dangerous line, delay rather than dive in, and secure the second ball.","principleIds":["P4","P5"],"thresholdStatus":"provisional"}
+  ]
+}
