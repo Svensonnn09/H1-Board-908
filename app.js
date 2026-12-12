@@ -1,5 +1,5 @@
-import{METRICS,newMatch,total,recommendations,csvRows,toCsv,validateKnowledgeBase,validateBackup}from'./logic.js';
-import{db}from'./db.js';
+import{METRICS,newMatch,total,recommendations,csvRows,toCsv,validateKnowledgeBase,validateBackup}from'./logic.js?v=18';
+import{db}from'./db.js?v=18';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let current=null;let quarter=1;let statsPeriod='Q1';let noteQuarter=1;let kb=null;let bundledKb=null;let saveTimer;
 const periodQuarters={Q1:[1],Q2:[2],Q3:[3],Q4:[4],H1:[1,2],H2:[3,4],M:[1,2,3,4]};
 const views=['home','setup','live','halftime','matchbrief','notes','history','knowledge'];
