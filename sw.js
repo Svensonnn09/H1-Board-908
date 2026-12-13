@@ -1,4 +1,4 @@
-const CACHE='h1-indoor-coach-v19';const ASSETS=['./','./index.html','./styles.css?v=19','./app.js?v=19','./logic.js?v=19','./db.js?v=19','./tactical-rules.json','./manifest.webmanifest','./icons/icon.svg'];
+const CACHE='h1-indoor-coach-v21';const ASSETS=['./','./index.html','./styles.css?v=21','./app.js?v=21','./logic.js?v=21','./db.js?v=21','./tactical-rules.json','./players.json','./manifest.webmanifest','./icons/icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(res=>{const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return res}).catch(()=>caches.match(e.request).then(hit=>hit||caches.match('./index.html'))))});

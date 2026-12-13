@@ -1,0 +1,19 @@
+{
+  "source": "H1 indoor 26' 27' - Players",
+  "updatedAt": "2026-12-13",
+  "players": [
+    {"name":"Nicolas","team":"H1","position":"Goal","pco":[],"pcd":["Runner"]},
+    {"name":"Matthias","team":"H1","position":"Def","pco":["Drag-flicker"],"pcd":["Linestop"]},
+    {"name":"Felix","team":"H1","position":"Def","pco":[],"pcd":["Linestop"]},
+    {"name":"Arno","team":"H2","position":"Def","pco":["Injector"],"pcd":["Linestop"]},
+    {"name":"Teo","team":"H1","position":"Def","pco":["Injector"],"pcd":[]},
+    {"name":"Tuur","team":"H1","position":"Mid","pco":["Drag-flicker"],"pcd":[]},
+    {"name":"Matt","team":"H1","position":"Mid","pco":["Drag-flicker"],"pcd":[]},
+    {"name":"Simon","team":"Leopard H1","position":"Mid","pco":[],"pcd":[]},
+    {"name":"Geof","team":"H1","position":"Att","pco":[],"pcd":[]},
+    {"name":"Tibo","team":"H2","position":"Att","pco":["Injector"],"pcd":[]},
+    {"name":"Robin","team":"H2","position":"Att","pco":[],"pcd":["Runner"]},
+    {"name":"Tibe","team":"H2","position":"Att","pco":[],"pcd":["Runner"]},
+    {"name":"Gijs","team":"H1","position":"Att","pco":["Drag-flicker"],"pcd":[]}
+  ]
+}

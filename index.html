@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon.svg">
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=21">
   <style>
     .local-file-warning{background:#fff0eb;border:2px solid #ff7448;border-radius:16px;padding:18px;margin-bottom:16px;color:#74270f}.local-file-warning strong{font-size:18px}.local-file-warning p{margin:8px 0 0}
     .structured-notes{display:grid;gap:16px}.structured-notes label{display:grid;gap:7px;font-weight:800}.structured-notes textarea,.structured-notes select{width:100%;resize:vertical;border:1px solid #dbe2df;border-radius:12px;padding:14px;line-height:1.45;background:#fff}.structured-notes textarea{min-height:92px}#undo-event:disabled{opacity:.45}
@@ -52,6 +52,15 @@
         <label>Opponent<input id="opponent" required autocomplete="off" placeholder="Club or team name"></label>
         <div class="grid-two fields"><label>Date<input id="match-date" type="date" required></label><label>Venue<input id="venue" placeholder="Home / venue"></label></div>
         <label>Competition<input id="competition" placeholder="League, cup or friendly"></label>
+        <section class="squad-setup">
+          <div><p class="eyebrow">LINE-UP & ROTATIONS</p><h3>Match squad</h3></div>
+          <label>Goalkeeper<input id="goalkeeper" autocomplete="off" placeholder="Goalkeeper name" value="Nicolas"></label>
+          <label>Rotation scenario<select id="rotation-scenario"><option value="balanced-rotating">1 · Balanced — rotating</option><option value="balanced-units">2 · Balanced — full units</option><option value="strong-rotating">3 · Strong — rotating</option><option value="adaptive">4 · Adaptive — Balanced ↔ Strong</option></select></label>
+          <div id="roster-picker" class="roster-picker"></div>
+          <label>Field players<textarea id="field-players" rows="5" placeholder="One name per line, in your preferred starting order"></textarea><small>Enter 5–10 field players. With 10, players 1–5 form Unit A and 6–10 Unit B.</small></label>
+          <div class="grid-two fields"><label>System<select id="formation"><option value="2-1-2">2–1–2</option><option value="1-2-2">1–2–2</option><option value="2-2-1">2–2–1</option><option value="custom">Custom</option></select></label><label>Quarter length (minutes)<input id="quarter-duration" type="number" min="1" max="30" value="10"></label></div>
+          <label>Rotation reminder (minutes)<input id="rotation-interval" type="number" min="0.5" max="10" step="0.5" value="2"></label>
+        </section>
         <button class="primary" type="submit">Open live tracker</button>
       </form>
     </section>
@@ -65,6 +74,19 @@
       <div class="quarter-tabs" role="tablist">
         <button data-period="Q1" class="active">Q1</button><button data-period="Q2">Q2</button><button data-period="Q3">Q3</button><button data-period="Q4">Q4</button><button data-period="H1">H1</button><button data-period="H2">H2</button><button data-period="M">M</button>
       </div>
+      <section id="rotation-panel" class="rotation-panel card">
+        <div class="timer-row"><div><span id="timer-quarter">Q1</span><strong id="match-clock">10:00</strong><small>Quarter clock</small></div><div><span>NEXT CHANGE</span><strong id="rotation-clock">02:00</strong><small id="rotation-status">Timer ready</small></div></div>
+        <div class="timer-actions"><button id="timer-toggle" class="primary">Start Q1</button><button id="timer-minus" class="secondary">−10 sec</button><button id="timer-plus" class="secondary">+10 sec</button><button id="timer-next-quarter" class="secondary">Next quarter</button></div>
+        <div class="rotation-controls"><div><span class="eyebrow">CHANGE INTERVAL</span><div class="interval-presets"><button data-interval="90">1:30</button><button data-interval="120">2:00</button><button data-interval="150">2:30</button><button data-interval="180">3:00</button><button id="interval-minus">−30s</button><button id="interval-plus">+30s</button></div></div><label><input id="interval-default" type="checkbox"> Use for all following changes</label><button id="skip-change" class="secondary">Skip this change</button></div>
+        <div id="scenario-control" class="scenario-control"><div><span class="eyebrow">MATCH MODE</span><strong id="scenario-label">Balanced · rotating</strong></div><div class="mode-toggle"><button data-match-mode="balanced">Balanced</button><button data-match-mode="strong">Strong</button></div></div>
+        <p id="lineup-warning" class="caution hidden"></p>
+        <div class="lineup-head"><div><p class="eyebrow">ON COURT · <span id="formation-label">2–1–2</span></p><h3 id="active-unit-label">Starting five</h3></div><button id="undo-substitution" class="ghost" disabled>Undo change</button></div>
+        <div id="court-players" class="player-chips"></div>
+        <p class="eyebrow bench-label">BENCH</p><div id="bench-players" class="player-chips bench"></div>
+        <div id="next-change" class="next-change"></div>
+        <div class="manual-change"><label>Off<select id="player-off"></select></label><span>→</span><label>On<select id="player-on"></select></label><button id="execute-change" class="primary">Make change</button></div>
+        <div id="playing-time" class="playing-time"></div>
+      </section>
       <section class="coach-dashboard-card">
         <div class="dashboard-card-head"><div><p class="eyebrow">COACHING DASHBOARD · Q1 + Q2</p><h2>What to address at half-time</h2></div><span id="live-insight-count" class="insight-count">0</span></div>
         <div id="live-kpi-strip" class="live-kpi-strip"></div>
@@ -134,6 +156,6 @@
   <dialog id="confirm-dialog"><form method="dialog"><h3 id="dialog-title">Are you sure?</h3><p id="dialog-text"></p><div class="dialog-actions"><button value="cancel" class="secondary">Cancel</button><button id="dialog-confirm" value="confirm" class="danger">Confirm</button></div></form></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
   <script>if(location.protocol==='file:')document.getElementById('local-file-warning').hidden=false;</script>
-  <script type="module" src="app.js?v=19"></script>
+  <script type="module" src="app.js?v=21"></script>
 </body>
 </html>
