@@ -2,6 +2,7 @@ export const METRICS = [
   {id:'circleEntries',label:'Circle entries',hint:'Attacking access'},
   {id:'shots',label:'Shots on goal',hint:'Goal-bound attempts'},
   {id:'goals',label:'Goals',hint:'Score'},
+  {id:'pcGoals',label:'PC goals',hint:'Goals scored from penalty corners'},
   {id:'penaltyCorners',label:'Penalty corners',hint:'PCs won'},
   {id:'defensiveTurnovers',label:'Defensive turnovers',hint:'Losses on own half'},
   {id:'offensiveTurnovers',label:'Offensive turnovers',hint:'Losses on attacking half'},
@@ -9,7 +10,7 @@ export const METRICS = [
 ];
 
 export function blankStats(){const q={};for(let i=1;i<=4;i++){q[i]={home:{},away:{}};for(const m of METRICS){q[i].home[m.id]=0;q[i].away[m.id]=0}}return q}
-export function newMatch(meta={}){return{id:crypto.randomUUID(),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'active',appVersion:'1.2.0',meta,stats:blankStats(),events:[],rotation:null,notes:{1:{ourTeam:'',opponent:'',adjustments:'',observedPress:'unknown'},2:{ourTeam:'',opponent:'',adjustments:'',observedPress:'unknown'},3:{ourTeam:'',opponent:'',adjustments:'',observedPress:'unknown'},4:{ourTeam:'',opponent:'',adjustments:'',observedPress:'unknown'},halftime:''}}}
+export function newMatch(meta={}){return{id:crypto.randomUUID(),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'active',appVersion:'1.3.0',meta,stats:blankStats(),events:[],rotation:null,notes:{1:{ourTeam:'',opponent:'',adjustments:'',observedPress:'unknown'},2:{ourTeam:'',opponent:'',adjustments:'',observedPress:'unknown'},3:{ourTeam:'',opponent:'',adjustments:'',observedPress:'unknown'},4:{ourTeam:'',opponent:'',adjustments:'',observedPress:'unknown'},halftime:''}}}
 export function total(match,team,metric,quarters=[1,2,3,4]){return quarters.reduce((n,q)=>n+(Number(match.stats?.[q]?.[team]?.[metric])||0),0)}
 export function derived(match,quarters=[1,2]){const h=(m)=>total(match,'home',m,quarters),a=(m)=>total(match,'away',m,quarters);return{
   circleToShotRate:h('circleEntries')?h('shots')/h('circleEntries'):null,

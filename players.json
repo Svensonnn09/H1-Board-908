@@ -7,7 +7,7 @@
     {"name":"Felix","team":"H1","position":"Def","pco":[],"pcd":["Linestop"]},
     {"name":"Arno","team":"H2","position":"Def","pco":["Injector"],"pcd":["Linestop"]},
     {"name":"Teo","team":"H1","position":"Def","pco":["Injector"],"pcd":[]},
-    {"name":"Tuur","team":"H1","position":"Mid","pco":["Drag-flicker"],"pcd":[]},
+    {"name":"Tuur","team":"H1","position":"Att","pco":["Drag-flicker"],"pcd":[]},
     {"name":"Matt","team":"H1","position":"Mid","pco":["Drag-flicker"],"pcd":[]},
     {"name":"Simon","team":"Leopard H1","position":"Mid","pco":[],"pcd":[]},
     {"name":"Geof","team":"H1","position":"Att","pco":[],"pcd":[]},
